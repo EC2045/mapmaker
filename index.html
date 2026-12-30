@@ -10,15 +10,15 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--tx);font:500 13px "Zen Kaku Gothic New",system-ui,sans-serif}
 body{display:flex;flex-direction:column}
 #bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 10px;background:var(--pn);border-bottom:1px solid var(--ln)}
-.g{display:flex;gap:4px;align-items:center}
+.g{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-width:0;max-width:100%}
 .g[hidden]{display:none}
-label{display:flex;gap:6px;align-items:center}
+label{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;max-width:100%}
 button{font:inherit;color:var(--tx);background:#2a4452;border:1px solid var(--ln);border-radius:5px;padding:5px 10px;cursor:pointer}
 button:hover{background:#355668}
 button.on{background:var(--ac);color:#1b2a33;border-color:var(--ac);font-weight:700}
 button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 input[type=range]{width:88px;accent-color:var(--ac)}
-select{font:inherit;color:var(--tx);background:#2a4452;border:1px solid var(--ln);border-radius:5px;padding:4px 6px}
+select{font:inherit;color:var(--tx);background:#2a4452;border:1px solid var(--ln);border-radius:5px;padding:4px 6px;max-width:min(100%,220px)}
 select:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 #w{position:relative;flex:1;min-height:0;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
@@ -165,7 +165,9 @@ addEventListener('keydown',e=>{
  else if(e.key=='Escape'){draft=[];hv=null;rq()}
  else if((e.ctrlKey||e.metaKey)&&e.key=='z'){e.preventDefault();undo()}});
 addEventListener('keyup',e=>{if(e.key==' ')sp=false});
-function setTool(t){tool=t;draft=[];hv=null;ti.style.display='none';document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#hint').textContent=T[t]+'　/　ホイールで拡大、Spaceを押しながらドラッグで移動';cv.style.cursor=t=='h'?'grab':'crosshair';rq()}
+function updateHint(){const tr=s=>window.EC_I18N?.translate(s)??s;$('#hint').textContent=tr(T[tool])+' '+tr('/ ホイールで拡大、Spaceを押しながらドラッグで移動')}
+function setTool(t){tool=t;draft=[];hv=null;ti.style.display='none';document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==t));updateHint();cv.style.cursor=t=='h'?'grab':'crosshair';rq()}
+addEventListener('site-language-change',updateHint);
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>setTool(b.dataset.t));
 $('#ro').oninput=e=>{R=+e.target.value;dirty();sv()};
 $('#sz').oninput=e=>{SZ=+e.target.value};
