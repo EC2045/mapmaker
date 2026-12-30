@@ -203,4 +203,5 @@ if(!I.length&&!NS)tpl();if(0){
 $('#ro').value=R;$('#sz').value=SZ;$('#sk').value=K;setTool('l');
 document.fonts&&document.fonts.ready.then(dirty);
 try{if(window.claude)claude.use('downloads').then(m=>{if(m){DL=m;$('#ex').hidden=false}}).catch(()=>{});else{DL={save:async({filename:n,data:d})=>{const u=URL.createObjectURL(d instanceof Blob?d:new Blob([d])),a=document.createElement('a');a.href=u;a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return{status:'saved'}}};$('#ex').hidden=false}}catch(e){}
-</script></body></html>
+</script><script defer src="i18n.js?v=20261230-locales" data-site="mapmaker" data-language-target="body"></script>
+</body></html>
